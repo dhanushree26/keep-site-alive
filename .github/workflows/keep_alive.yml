@@ -1,0 +1,16 @@
+name: Keep BTS Earth Movers Alive
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # runs every 30 mins
+  workflow_dispatch:      # allows manual run
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping the website
+        run: |
+          echo "Pinging site..."
+          curl -I https://www.btsearthmovers.com/
